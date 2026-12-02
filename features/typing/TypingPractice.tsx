@@ -8,15 +8,15 @@ import { buildHidden, type HideMode } from './hide'
 import { applyInput, charStates, computeStats, toGraphemes, type CharState } from './engine'
 
 const COLOR: Record<CharState, string> = {
-  idle: 'text-neutral-500', correct: 'text-emerald-400', soft: 'text-amber-300', wrong: 'text-red-400 bg-red-500/20',
+  idle: 'text-slate-500', correct: 'text-emerald-400', soft: 'text-amber-300', wrong: 'text-red-400 bg-red-500/20 char-wrong',
 }
-const Char = memo(function Char({ c, cls, cur, mask }: { c: string; cls: string; cur: boolean; mask: boolean }) {
-  return <span data-cur={cur ? '1' : undefined} className={`${cls} ${cur ? 'border-l-2 border-yellow-300' : ''} ${mask ? 'select-none' : ''}`}>{mask ? '_' : c === '\n' ? '↵\n' : c}</span>
+const Char = memo(function Char({ c, cls, cur, mask }: { c: string; cls: string; cur: boolean; mask: string | null }) {
+  return <span data-cur={cur ? '1' : undefined} className={`${cls} ${cur ? 'cursor-mark' : ''} ${mask !== null ? 'select-none' : ''}`}>{mask !== null ? mask : c === '\n' ? '↵\n' : c}</span>
 })
-const Text = memo(function Text({ target, states, bad, hidden, peek }: { target: string[]; states: CharState[]; bad: boolean; hidden: boolean[]; peek: boolean }) {
+const Text = memo(function Text({ target, states, bad, hidden, peek, blank }: { target: string[]; states: CharState[]; bad: boolean; hidden: boolean[]; peek: boolean; blank: boolean }) {
   return <>{target.map((c, i) => {
     const st = i < states.length ? states[i] : 'idle'
-    return <Char key={i} c={c} cur={i === states.length} mask={!peek && hidden[i] && i >= states.length} cls={st === 'soft' && bad ? COLOR.wrong : COLOR[st]} />
+    return <Char key={i} c={c} cur={i === states.length} mask={!peek && hidden[i] && i >= states.length ? (blank ? '' : '_') : null} cls={st === 'soft' && bad ? COLOR.wrong : COLOR[st]} />
   })}</>
 })
 
@@ -104,29 +104,30 @@ export default function TypingPractice({ lesson }: { lesson: Lesson }) {
   }
 
   if (done) return (
-    <div className="mx-auto max-w-md space-y-4 text-center">
+    <div className="mx-auto max-w-md space-y-4 text-center anim-pop">
       <h2 className="text-2xl font-bold">Hoàn thành 🎉</h2>
-      <dl className="grid grid-cols-2 gap-3 text-left">
+      <dl className="grid grid-cols-2 gap-3 text-left stagger">
         {[['Thời gian', `${Math.round(seconds)}s`], ['Số ký tự', target.length], ['WPM', s.wpm], ['Chính xác', `${s.accuracy}%`], ['Tổng lỗi', mistakes]].map(([k, v]) => (
-          <div key={k} className="rounded-lg bg-white/5 p-3"><dt className="text-sm opacity-60">{k}</dt><dd className="text-xl font-semibold">{v}</dd></div>
+          <div key={k} className="surface p-3"><dt className="text-sm opacity-60">{k}</dt><dd className="text-xl font-semibold">{v}</dd></div>
         ))}
       </dl>
       <div className="flex justify-center gap-3">
-        <button onClick={reset} className="rounded bg-emerald-600 px-4 py-2 hover:bg-emerald-500">Luyện lại</button>
-        <a href="/" className="rounded bg-white/10 px-4 py-2 hover:bg-white/20">Về trang chủ</a>
+        <button onClick={reset} className="btn btn-primary px-4 py-2">Luyện lại</button>
+        <a href="/" className="btn btn-ghost px-4 py-2">Về trang chủ</a>
       </div>
     </div>
   )
 
   return (
     <div className="space-y-4" onClick={() => { if (!window.getSelection()?.toString()) input.current?.focus() }}>
+      <div className="progress"><div style={{ width: `${s.progress}%` }} /></div>
       <div onClick={e => e.stopPropagation()} className="flex flex-wrap items-center gap-4 text-sm opacity-80">
         <span>{s.progress}%</span><span>WPM {s.wpm}</span><span>Acc {s.accuracy}%</span>
         <span className="text-emerald-400">✓ {s.correct}</span><span className="text-red-400">✗ {s.wrong}</span>
         <span>Còn {s.remaining}</span><span>{Math.round(seconds)}s</span>
-        <select value={hide.mode} className="rounded bg-neutral-800 px-1 py-0.5"
+        <select value={hide.mode} className="field px-1 py-0.5"
           onChange={e => { setHide(h => ({ ...h, mode: e.target.value as HideMode })); input.current?.focus() }}>
-          <option value="off">Hiện chữ</option><option value="random">Ẩn từ</option><option value="first">Chỉ chữ đầu</option>
+          <option value="off">Hiện chữ</option><option value="random">Ẩn từ</option><option value="first">Chỉ chữ đầu</option><option value="all">Ẩn hết</option>
         </select>
         {hide.mode === 'random' && (<>
           <input type="range" min={10} max={100} step={10} value={hide.pct} onChange={e => setHide(h => ({ ...h, pct: +e.target.value }))} />
@@ -134,15 +135,15 @@ export default function TypingPractice({ lesson }: { lesson: Lesson }) {
           <button title="Chọn lại từ bị ẩn" onClick={() => { setSeed(Date.now()); input.current?.focus() }}>🔀</button>
         </>)}
         {hide.mode !== 'off' && (
-          <button className="rounded bg-white/10 px-2 py-0.5 hover:bg-white/20" title="Giữ chuột hoặc giữ phím Alt để xem tạm"
+          <button className="btn btn-ghost px-2 py-0.5" title="Giữ chuột hoặc giữ phím Alt để xem tạm"
             onMouseDown={e => { e.preventDefault(); setPeek(true) }} onMouseUp={() => setPeek(false)} onMouseLeave={() => setPeek(false)}
             onTouchStart={() => setPeek(true)} onTouchEnd={() => setPeek(false)}>👁 Xem (giữ)</button>
         )}
         <label className="ml-auto flex items-center gap-1"><input type="checkbox" checked={strict} onChange={e => setStrict(e.target.checked)} />Strict</label>
         <label className="flex items-center gap-1">Cỡ chữ<input type="range" min={16} max={40} value={fontSize} onChange={e => setFontSize(+e.target.value)} /></label>
       </div>
-      <div ref={box} className="relative h-[60vh] overflow-y-auto rounded-xl bg-white/5 p-6 font-mono leading-loose whitespace-pre-wrap break-words" style={{ fontSize }}>
-        <Text target={target} states={states} bad={bad} hidden={hidden} peek={peek} />
+      <div ref={box} className="relative h-[60vh] overflow-y-auto surface typing rounded-xl p-6 font-mono leading-loose whitespace-pre-wrap break-words" style={{ fontSize }}>
+        <Text target={target} states={states} bad={bad} hidden={hidden} peek={peek} blank={hide.mode === 'all'} />
       </div>
       <SelectionToolbar boxRef={box} hint={lang === 'vi-VN' ? 'vi' : 'en'} />
       <textarea ref={input} className="absolute h-px w-px opacity-0" autoCapitalize="off" autoCorrect="off" spellCheck={false}

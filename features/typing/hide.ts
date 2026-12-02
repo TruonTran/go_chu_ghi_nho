@@ -1,4 +1,4 @@
-export type HideMode = 'off' | 'random' | 'first'
+export type HideMode = 'off' | 'random' | 'first' | 'all'
 const isWordChar = (c: string) => /[\p{L}\p{N}]/u.test(c)
 
 function mulberry32(a: number) {
@@ -14,6 +14,7 @@ function mulberry32(a: number) {
 export function buildHidden(target: string[], mode: HideMode, pct: number, seed: number): boolean[] {
   const h: boolean[] = new Array(target.length).fill(false)
   if (mode === 'off') return h
+  if (mode === 'all') return h.fill(true)
   const rnd = mulberry32(seed)
   let i = 0
   while (i < target.length) {

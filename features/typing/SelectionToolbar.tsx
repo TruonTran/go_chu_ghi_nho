@@ -53,10 +53,10 @@ export default function SelectionToolbar({ boxRef, hint }: { boxRef: RefObject<H
       style={{ position: 'fixed', left, top: Math.max(sel.y - 8, 150), transform: 'translate(-50%,-100%)' }}
       className="z-50 flex w-80 max-w-[calc(100vw-1rem)] flex-col items-center gap-2">
       {panel && (
-        <div className="w-full rounded-lg bg-neutral-900 p-3 text-sm text-white shadow-xl ring-1 ring-white/10">
+        <div className="w-full popover anim-pop p-3 text-sm text-white">
           <div className="mb-1 flex items-center gap-2 text-xs opacity-70">
             <span>{from.toUpperCase()} → {to.toUpperCase()}</span>
-            <button onClick={swap} title="Đổi chiều dịch" className="hover:text-emerald-300">⇄</button>
+            <button onClick={swap} title="Đổi chiều dịch" className="hover:text-sky-300">⇄</button>
             <button onClick={() => setPanel(null)} className="ml-auto hover:text-red-300">✕</button>
           </div>
           <p className={panel.status === 'error' ? 'text-red-300' : ''}>{panel.status === 'loading' ? 'Đang dịch…' : panel.text}</p>
@@ -65,14 +65,14 @@ export default function SelectionToolbar({ boxRef, hint }: { boxRef: RefObject<H
           )}
         </div>
       )}
-      <div className="flex gap-1 rounded-full bg-emerald-600 p-1 text-sm text-white shadow-lg">
+      <div className="pill anim-pop text-sm">
         {speechSupported() && (
-          <button className="rounded-full px-3 py-1 hover:bg-emerald-500" onClick={() => {
+          <button className="pill-btn" onClick={() => {
             if (speaking) { stopSpeaking(); setSpeaking(false) }
             else { setSpeaking(true); speak(sel.text, code(from), () => setSpeaking(false)) }
           }}>{speaking ? '⏹ Dừng' : '🔊 Đọc'}</button>
         )}
-        <button className="rounded-full px-3 py-1 hover:bg-emerald-500" onClick={() => go(from)}>🌐 Dịch</button>
+        <button className="pill-btn" onClick={() => go(from)}>🌐 Dịch</button>
       </div>
     </div>
   )

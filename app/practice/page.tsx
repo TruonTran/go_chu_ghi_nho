@@ -1,5 +1,3 @@
-/* eslint-disable @next/next/no-html-link-for-pages */
-/* eslint-disable react-hooks/set-state-in-effect */
 'use client'
 import { Suspense, useEffect, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
@@ -16,5 +14,5 @@ function Inner() {
   return <TypingPractice key={lesson.id} lesson={lesson} />
 }
 export default function Page() {
-  return <main className="mx-auto max-w-4xl p-6"><Suspense><Inner /></Suspense></main>
+  return <main className="mx-auto max-w-4xl p-6 anim-up"><Suspense><Inner /></Suspense></main>
 }

@@ -1,0 +1,50 @@
+:root {
+  --bg: #0b1424; --surface: rgba(124,196,255,.06); --border: rgba(124,196,255,.15);
+  --primary: #7cc4ff; --primary-2: #a6d9ff; --ink: #06223d; --text: #e6f1ff;
+}
+body { color: var(--text); background: radial-gradient(900px 500px at 50% -10%, rgba(124,196,255,.18), transparent 70%), var(--bg) fixed; }
+::selection { background: rgba(124,196,255,.35); }
+
+.surface { background: var(--surface); border: 1px solid var(--border); border-radius: .75rem; transition: border-color .2s, transform .2s, background-color .2s; }
+.surface-hover:hover { border-color: var(--primary); background: rgba(124,196,255,.11); transform: translateX(3px); }
+.field { background: var(--surface); border: 1px solid var(--border); border-radius: .75rem; outline: none; transition: border-color .2s, box-shadow .2s; }
+.field:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(124,196,255,.25); }
+
+/* Nút */
+.btn { border-radius: .6rem; font-weight: 500; cursor: pointer; user-select: none; transition: transform .15s ease, box-shadow .2s ease, background-color .2s ease, border-color .2s ease, filter .2s ease; }
+.btn:active:not(:disabled) { transform: scale(.96); }
+.btn:disabled { opacity: .4; cursor: not-allowed; }
+.btn-primary { background: linear-gradient(135deg, #5db4ff, #9fd6ff); color: var(--ink); box-shadow: 0 2px 10px rgba(93,180,255,.25); }
+.btn-primary:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.08); box-shadow: 0 6px 20px rgba(124,196,255,.45); }
+.btn-ghost { background: rgba(124,196,255,.10); border: 1px solid var(--border); color: var(--primary-2); }
+.btn-ghost:hover:not(:disabled) { background: rgba(124,196,255,.22); border-color: var(--primary); color: #fff; transform: translateY(-1px); }
+
+/* Thanh Đọc/Dịch */
+.pill { display: flex; gap: .25rem; padding: .25rem; border-radius: 9999px; background: linear-gradient(135deg, #3b9bf0, #7cc4ff); color: var(--ink); box-shadow: 0 8px 24px rgba(0,0,0,.35); }
+.pill-btn { border-radius: 9999px; padding: .25rem .75rem; font-weight: 500; transition: background-color .15s, transform .15s; }
+.pill-btn:hover { background: rgba(255,255,255,.4); }
+.pill-btn:active { transform: scale(.93); }
+.popover { background: #0f1d33; border: 1px solid var(--border); border-radius: .75rem; box-shadow: 0 12px 32px rgba(0,0,0,.45); }
+
+.gradient-text { background: linear-gradient(90deg, #7cc4ff, #cfeaff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* Màn luyện gõ */
+.typing span { transition: color .12s ease, background-color .12s ease; }
+.cursor-mark { border-left: 2px solid var(--primary); animation: blink 1s steps(1) infinite; }
+.char-wrong { animation: flash .35s ease-out; }
+.progress { height: 4px; border-radius: 9999px; background: var(--surface); overflow: hidden; }
+.progress > div { height: 100%; background: linear-gradient(90deg, #5db4ff, #cfeaff); transition: width .3s ease; }
+
+/* Animation */
+.anim-up { animation: fade-up .45s ease both; }
+.anim-pop { animation: pop .22s cubic-bezier(.2,1.2,.4,1) both; }
+.stagger > * { animation: fade-up .4s ease both; }
+.stagger > *:nth-child(2) { animation-delay: .05s } .stagger > *:nth-child(3) { animation-delay: .1s }
+.stagger > *:nth-child(4) { animation-delay: .15s } .stagger > *:nth-child(5) { animation-delay: .2s }
+.stagger > *:nth-child(6) { animation-delay: .25s } .stagger > *:nth-child(7) { animation-delay: .3s }
+.stagger > *:nth-child(n+8) { animation-delay: .35s }
+@keyframes fade-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes pop { from { opacity: 0; transform: scale(.9); } to { opacity: 1; transform: none; } }
+@keyframes blink { 50% { border-color: transparent; } }
+@keyframes flash { from { background-color: rgba(248,113,113,.7); } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

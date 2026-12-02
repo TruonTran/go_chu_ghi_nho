@@ -24,7 +24,7 @@ export default function TypingPractice({ lesson }: { lesson: Lesson }) {
   const target = useMemo(() => toGraphemes(lesson.text), [lesson.text])
   const [typed, setTyped] = useState<string[]>([])
   const [strict, setStrict] = useState(true)
-  const [fontSize, setFontSize] = useState(24)
+  const [fontSize, setFontSize] = useState(28)
   const [total, setTotal] = useState(0)
   const [mistakes, setMistakes] = useState(0)
   const [start, setStart] = useState<number | null>(null)
@@ -142,7 +142,7 @@ export default function TypingPractice({ lesson }: { lesson: Lesson }) {
         <label className="ml-auto flex items-center gap-1"><input type="checkbox" checked={strict} onChange={e => setStrict(e.target.checked)} />Strict</label>
         <label className="flex items-center gap-1">Cỡ chữ<input type="range" min={16} max={40} value={fontSize} onChange={e => setFontSize(+e.target.value)} /></label>
       </div>
-      <div ref={box} className="relative h-[60vh] overflow-y-auto surface typing rounded-xl p-6 font-mono leading-loose whitespace-pre-wrap break-words" style={{ fontSize }}>
+      <div ref={box} className="relative h-[calc(100vh-11rem)] min-h-[24rem] overflow-y-auto surface typing rounded-xl p-6 font-mono leading-loose whitespace-pre-wrap break-words" style={{ fontSize }}>
         <Text target={target} states={states} bad={bad} hidden={hidden} peek={peek} blank={hide.mode === 'all'} />
       </div>
       <SelectionToolbar boxRef={box} hint={lang === 'vi-VN' ? 'vi' : 'en'} />

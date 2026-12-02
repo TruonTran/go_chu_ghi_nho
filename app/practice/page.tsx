@@ -14,5 +14,5 @@ function Inner() {
   return <TypingPractice key={lesson.id} lesson={lesson} />
 }
 export default function Page() {
-  return <main className="mx-auto max-w-4xl p-6 anim-up"><Suspense><Inner /></Suspense></main>
+  return <main className="mx-auto max-w-7xl p-6 anim-up"><Suspense><Inner /></Suspense></main>
 }

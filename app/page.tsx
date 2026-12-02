@@ -18,8 +18,8 @@ export default function Home() {
       <header><h1 className="text-3xl font-bold tracking-tight gradient-text">MemoType</h1>
         <p className="opacity-70">Dán bài cần học, nhìn mẫu và gõ lại từng ký tự để vừa luyện gõ vừa ghi nhớ.</p></header>
       <section className="space-y-2">
-        <textarea value={text} onChange={e => setText(e.target.value)} rows={10} placeholder="Dán văn bản cần học…"
-          className="field w-full p-4" />
+        <textarea value={text} onChange={e => setText(e.target.value)} rows={8} placeholder="Dán văn bản cần học…"
+          className="field w-full resize-y p-4" />
         <div className="flex items-center gap-3 text-sm">
           <span className="opacity-60">{[...text].length} ký tự · {words} từ</span>
           <button onClick={() => setText('')} className="ml-auto btn btn-ghost px-3 py-1.5">Xóa</button>
